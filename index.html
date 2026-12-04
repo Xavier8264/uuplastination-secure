@@ -172,7 +172,7 @@
         </div> -->
 
         <!-- Bubble Rate History (placeholder; regenerates mock data) -->
-        <!-- <div class="card">
+        <div class="card">
           <div class="hdr">
             <h3>Bubble Rate History</h3>
             <div style="display:flex; gap:8px">
@@ -192,7 +192,7 @@
             </div>
             <div class="footer mono" id="points">0 data points</div>
           </div>
-        </div> -->
+        </div>
       </section>
 
       <!-- Right column (≈30%) -->
@@ -210,7 +210,7 @@
         </div>
 
         <!-- Bubble Rate Stats -->
-        <!-- <div class="card">
+        <div class="card">
           <div class="hdr"><h3>Bubble Rate Monitor</h3><span class="badge" style="background:rgba(0, 122, 255, 0.1); color:var(--primary); border-color:rgba(0, 122, 255, 0.2)">● Live</span></div>
           <div class="body">
             <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:6px">
@@ -241,10 +241,10 @@
             </div>
             <div class="footer">Detection: <span style="color:var(--success)">● Running</span></div>
           </div>
-        </div> -->
+        </div>
 
         <!-- System Health -->
-        <!-- <div class="card">
+        <div class="card">
           <div class="hdr"><h3>System Health</h3><span class="badge success">All Systems Operational</span></div>
           <div class="body">
             <div class="kv"><span class="muted">CPU Temperature</span><strong class="mono" id="cpu-temp">52.0°C</strong></div>
@@ -257,7 +257,7 @@
             <div class="kv"><span class="muted">Network</span><span class="badge success">Active</span></div>
             <div class="footer">Raspberry Pi 5 (8GB) • Raspberry Pi OS 64‑bit • Uptime: <span id="uptime">4d 12h 34m</span></div>
           </div>
-        </div> -->
+        </div>
       </aside>
     </div>
   </main>
@@ -299,12 +299,12 @@
     const VALVE_TOKEN = "CHANGE_ME_TOKEN";
 
     // --- Live clock on camera ---
-    /* const clockEl = document.getElementById('clock');
+    const clockEl = document.getElementById('clock');
     setInterval(()=> clockEl.textContent = new Date().toLocaleTimeString(), 1000);
-    const camMetaEl = document.getElementById('cam-meta'); */
+    const camMetaEl = document.getElementById('cam-meta');
 
     // --- Camera bubble-detection chip (simulated) ---
-    /* const bubbleChip = document.getElementById('bubble-chip');
+    const bubbleChip = document.getElementById('bubble-chip');
     // If real bubble data available, fetch and display it here
     // Otherwise, clarify as simulated
     let bubbleSimNoticeShown = false;
@@ -314,7 +314,7 @@
       if (!bubbleSimNoticeShown) {
         bubbleSimNoticeShown = true;
       }
-    }, 2000); */
+    }, 2000);
 
     // --- Valve control (simplified: only Open/Close) ---
     const stateEl = document.getElementById('valve-state');
@@ -344,7 +344,7 @@
     closeBtn.addEventListener('click', ()=> sendValve(CONFIG.valveClose, 'Closing'));
 
     // --- Bubble rate stats (simulated drift) ---
-    /* const nowEl = document.getElementById('rate-now');
+    const nowEl = document.getElementById('rate-now');
     const avgEl = document.getElementById('rate-avg');
     const peakEl = document.getElementById('rate-peak');
     const minEl = document.getElementById('rate-min');
@@ -363,10 +363,10 @@
       else if(r < prev-2){ t='↓'; ic='↓'; }
       trendTxt.textContent = t; trendIcon.textContent = ic;
     }
-    setInterval(updateRates, 3000); */
+    setInterval(updateRates, 3000);
 
     // --- System metrics (try backend, else simulate) ---
-    /* const cpuTempEl  = document.getElementById('cpu-temp');
+    const cpuTempEl  = document.getElementById('cpu-temp');
     const cpuUsageEl = document.getElementById('cpu-usage');
     const memUsageEl = document.getElementById('mem-usage');
     const uptimeEl   = document.getElementById('uptime');
@@ -414,10 +414,10 @@
     }
     
     setInterval(tickMetrics, 3000);
-    setInterval(tickStepperStatus, 1000); */
+    setInterval(tickStepperStatus, 1000);
 
-     // --- Chart (SVG, mock data) ---
-    /* const svg = document.getElementById('chart-svg');');
+    // --- Chart (SVG, mock data) ---
+    const svg = document.getElementById('chart-svg');
     const ylabels = document.getElementById('ylabels');
     const pointsEl = document.getElementById('points');
     let timeRange = '1h';
@@ -474,10 +474,10 @@
         timeRange = e.currentTarget.getAttribute('data-range');
         genChart();
       });
-    }); */
+    });
 
   </script>
-  <!-- <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
   <script>
     // Lightweight HLS player initialization for tank stream
     (function initHLS(){
@@ -574,8 +574,8 @@
       }
       start();
     })();
-  </script> -->
-  <!-- <script src="https://cdn.livekit.io/livekit-client-v1.15.3.min.js" crossorigin="anonymous"></script>
+  </script>
+  <script src="https://cdn.livekit.io/livekit-client-v1.15.3.min.js" crossorigin="anonymous"></script>
   <script>
     // Robust WebRTC connection attempt with retries and graceful fallback to MJPEG
     (function initWebRTC(){
@@ -768,8 +768,8 @@
             camMetaEl.textContent = `${videoEl.videoWidth}×${videoEl.videoHeight} • WebRTC Live`;
           }
         });
-      }
+      })
     })();
-  </script> --> 
+  </script>
 </body>
 </html>
